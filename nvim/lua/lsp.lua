@@ -5,9 +5,6 @@ local cmp_nvim_lsp = require("cmp_nvim_lsp")
 local capabilities = cmp_nvim_lsp.default_capabilities()
 
 -- Diagnostic configuration
--- virtual_text is disabled in favor of an auto-popup float below: virtual
--- text isn't real buffer content (can't be yanked/copied) and it stretches
--- the line it's attached to instead of showing separately.
 vim.diagnostic.config({
     virtual_text = false,
     signs = true,
@@ -29,8 +26,7 @@ for type, icon in pairs(signs) do
 end
 
 -- Automatically show the diagnostic float when the cursor rests on a line
--- that has one. The window is focusable, so pressing <C-w>w (or clicking
--- into it in Neovide) lets you select and copy its text like any buffer.
+-- that has one.
 vim.api.nvim_create_autocmd("CursorHold", {
     callback = function()
         vim.diagnostic.open_float(nil, { scope = "cursor" })
