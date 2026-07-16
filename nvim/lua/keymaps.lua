@@ -29,7 +29,6 @@ local function smart_quit()
 end
 
 vim.api.nvim_create_user_command("SmartQuit", smart_quit, {})
--- Redirect a bare typed ":q" to SmartQuit; ":q!", ":qa", etc. are untouched.
 vim.cmd([[cnoreabbrev <expr> q (getcmdtype() == ':' && getcmdline() == 'q') ? 'SmartQuit' : 'q']])
 
 keymap.set("n", "<leader>q", smart_quit, { desc = "Quit" })
@@ -64,7 +63,7 @@ keymap.set("n", "<C-u>", "<C-u>zz", { desc = "Scroll up" })
 keymap.set("n", "n", "nzzzv", { desc = "Next search result" })
 keymap.set("n", "N", "Nzzzv", { desc = "Previous search result" })
 
--- Telescope keymaps (will be available after plugins load)
+-- Telescope keymaps
 keymap.set("n", "<leader>ff", ":Telescope find_files<CR>", { desc = "Find files" })
 keymap.set("n", "<leader>fg", ":Telescope live_grep<CR>", { desc = "Live grep" })
 keymap.set("n", "<leader>fb", ":Telescope buffers<CR>", { desc = "Find buffers" })
