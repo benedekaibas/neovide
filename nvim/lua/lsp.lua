@@ -45,7 +45,30 @@ vim.api.nvim_create_autocmd("LspAttach", {
             vim.api.nvim_create_autocmd("BufWritePre", {
                 buffer = args.buf,
                 callback = function()
-                    vim.lsp.buf.format({ bufnr = args.buf })
+                    local ok, gitsigns = pcall(require, "gitsigns")
+                    if not ok then
+                        vim.lsp.buf.format({ bufnr = args.buf })
+                        return
+                    end
+
+                    local hunks = gitsigns.get_hunks(args.buf)
+                    if not hunks or #hunks == 0 then
+                        return
+                    end
+
+                    for _, hunk in ipairs(hunks) do
+                        if hunk.type ~= "delete" then
+                            local start_line = hunk.added.start
+                            local end_line = start_line + hunk.added.count - 1
+                            vim.lsp.buf.format({
+                                bufnr = args.buf,
+                                range = {
+                                    ["start"] = { start_line - 1, 0 },
+                                    ["end"] = { end_line - 1, vim.fn.col({ end_line, "$" }) - 1 },
+                                },
+                            })
+                        end
+                    end
                 end,
             })
         end
