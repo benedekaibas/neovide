@@ -29,6 +29,7 @@ local function smart_quit()
 end
 
 vim.api.nvim_create_user_command("SmartQuit", smart_quit, {})
+-- Redirect a bare typed ":q" to SmartQuit; ":q!", ":qa", etc. are untouched.
 vim.cmd([[cnoreabbrev <expr> q (getcmdtype() == ':' && getcmdline() == 'q') ? 'SmartQuit' : 'q']])
 
 keymap.set("n", "<leader>q", smart_quit, { desc = "Quit" })
@@ -63,13 +64,15 @@ keymap.set("n", "<C-u>", "<C-u>zz", { desc = "Scroll up" })
 keymap.set("n", "n", "nzzzv", { desc = "Next search result" })
 keymap.set("n", "N", "Nzzzv", { desc = "Previous search result" })
 
--- Telescope keymaps
+-- Telescope keymaps (will be available after plugins load)
 keymap.set("n", "<leader>ff", ":Telescope find_files<CR>", { desc = "Find files" })
 keymap.set("n", "<leader>fg", ":Telescope live_grep<CR>", { desc = "Live grep" })
 keymap.set("n", "<leader>fb", ":Telescope buffers<CR>", { desc = "Find buffers" })
 keymap.set("n", "<leader>fr", ":Telescope oldfiles<CR>", { desc = "Recent files" })
 keymap.set("n", "<leader>fc", ":Telescope colorscheme<CR>", { desc = "Change colorscheme" })
 keymap.set("n", "<leader>fh", ":Telescope help_tags<CR>", { desc = "Help tags" })
+keymap.set("n", "<leader>fw", ":Telescope grep_string<CR>", { desc = "Find word under cursor" })
+keymap.set("v", "<leader>fw", ":Telescope grep_string<CR>", { desc = "Find selected text" })
 
 -- LSP keymaps (set when LSP attaches)
 keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "Go to definition" })
