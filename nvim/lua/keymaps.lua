@@ -64,16 +64,6 @@ keymap.set("n", "<C-u>", "<C-u>zz", { desc = "Scroll up" })
 keymap.set("n", "n", "nzzzv", { desc = "Next search result" })
 keymap.set("n", "N", "Nzzzv", { desc = "Previous search result" })
 
-keymap.set({ "n", "v" }, "<Up>", "5kzz", { desc = "Fast move up" })
-keymap.set({ "n", "v" }, "<Down>", "5jzz", { desc = "Fast move down" })
-keymap.set({ "n", "v" }, "<Left>", "b", { desc = "Move left by word" })
-keymap.set({ "n", "v" }, "<Right>", "w", { desc = "Move right by word" })
-
-keymap.set("i", "<Up>", "<C-o>5k", { desc = "Fast move up" })
-keymap.set("i", "<Down>", "<C-o>5j", { desc = "Fast move down" })
-keymap.set("i", "<Left>", "<C-o>b", { desc = "Move left by word" })
-keymap.set("i", "<Right>", "<C-o>w", { desc = "Move right by word" })
-
 -- Telescope keymaps (will be available after plugins load)
 keymap.set("n", "<leader>ff", ":Telescope find_files<CR>", { desc = "Find files" })
 keymap.set("n", "<leader>fg", ":Telescope live_grep<CR>", { desc = "Live grep" })
