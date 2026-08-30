@@ -86,6 +86,7 @@ return {
         { "<leader>b", group = "Buffer" },
         { "<leader>c", group = "Code" },
         { "<leader>r", group = "Rename" },
+        { "<leader>d", group = "Debug" },
       })
     end,
   },
