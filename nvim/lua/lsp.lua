@@ -56,10 +56,12 @@ vim.api.nvim_create_autocmd("LspAttach", {
                         return
                     end
 
+                    local line_count = vim.api.nvim_buf_line_count(args.buf)
+
                     for _, hunk in ipairs(hunks) do
                         if hunk.type ~= "delete" and hunk.added.count > 0 then
-                            local start_line = hunk.added.start
-                            local end_line = start_line + hunk.added.count - 1
+                            local start_line = math.max(hunk.added.start, 1)
+                            local end_line = math.min(start_line + hunk.added.count - 1, line_count)
                             vim.lsp.buf.format({
                                 bufnr = args.buf,
                                 range = {
